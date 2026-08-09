@@ -5,9 +5,9 @@ public class Dasher : Enemy
     private enum DasherPhase { Approach, Telegraph, Dash, Recover }
 
     [Header("Dasher Behaviour")]
-    public float approachDistance = 5f; // stop at this range from the player
+    public float approachDistance = 5f; //    range  the player
     public float approachSpeed = 3f;
-    public float telegraphDuration = 1f; // GDD: ~1 second pause before dashing
+    public float telegraphDuration = 1f; 
     public float dashSpeed = 14f;
     public float dashDuration = 0.4f;
     public float recoverDuration = 0.6f;
@@ -60,7 +60,7 @@ public class Dasher : Enemy
             vel.z = 0f;
             phase = DasherPhase.Telegraph;
             phaseTimer = telegraphDuration;
-            savedDirection = dir; // save player's position/direction NOW - dash will use this
+            savedDirection = dir; 
         }
 
         rb.linearVelocity = vel;
@@ -69,7 +69,7 @@ public class Dasher : Enemy
     private void DoTelegraph()
     {
         state = EnemyState.Attack;
-        // TODO week 3: play a wind-up animation/VFX here so the dash is readable/telegraphed
+      
 
         Vector3 vel = rb.linearVelocity;
         vel.x = 0f;

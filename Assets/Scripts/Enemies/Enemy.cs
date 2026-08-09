@@ -35,7 +35,7 @@ public abstract class Enemy : MonoBehaviour
         Tick();
     }
 
-    // Each enemy type implements its own per-frame behaviour here (movement, attacks...)
+    // Each enemy implement hereeeee 
     protected abstract void Tick();
 
     public virtual void TakeDamage(float amount)
@@ -50,7 +50,7 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Die()
     {
         state = EnemyState.Dead;
-        // TODO week 2: play death animation/VFX/SFX, notify WaveSpawner.OnWaveCleared() check
+        // bbbb Later --- Need complete 
         Destroy(gameObject, 0.1f);
     }
 

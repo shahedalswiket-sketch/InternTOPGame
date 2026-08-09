@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
  
-// Generic pool - works for Projectile now, and for any other Component (enemies, VFX...) later.
+
 public class ObjectPool<T> where T : Component
 {
     private readonly Stack<T> available = new Stack<T>();

@@ -13,7 +13,7 @@ public class Projectile : MonoBehaviour
     private float timer;
     private ObjectPool<Projectile> pool;
 
-    // Called by Weapon right after Get() from the pool
+    
     public void Init(ObjectPool<Projectile> owningPool)
     {
         pool = owningPool;

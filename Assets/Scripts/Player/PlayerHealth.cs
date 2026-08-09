@@ -30,7 +30,7 @@ public class PlayerHealth : MonoBehaviour
         {
             iframeTimer -= Time.deltaTime;
             if (bodyRenderer != null)
-                bodyRenderer.enabled = Mathf.PingPong(Time.time * 10f, 1f) > 0.5f; // quick flash
+                bodyRenderer.enabled = Mathf.PingPong(Time.time * 10f, 1f) > 0.5f; //  flash?? Did not happen need fix -_-
         }
         else if (bodyRenderer != null)
         {

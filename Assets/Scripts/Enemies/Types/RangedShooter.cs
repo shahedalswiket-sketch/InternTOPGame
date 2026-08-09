@@ -5,7 +5,7 @@ public class RangedShooter : Enemy
     [Header("Ranged Behaviour")]
     public float preferredDistance = 6f;
     public float moveSpeed = 2f;
-    public float fireInterval = 5f; // GDD baseline: 1 shot every 5 seconds
+    public float fireInterval = 5f; // shot every 5 seconds
 
     [Header("Projectile Setup")]
     public Projectile projectilePrefab;

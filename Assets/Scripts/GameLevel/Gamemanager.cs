@@ -13,7 +13,7 @@ public class Gamemanager : MonoBehaviour
     public Wavespawner waveSpawner;
     public PlayerHealth playerHealth;
 
-    // UIManager subscribes to this to update the "Level X/20" text
+    // UIManager 
     public System.Action<int> OnLevelChanged;
 
     private void Awake()

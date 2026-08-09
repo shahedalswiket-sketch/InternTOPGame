@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [Header("Fire mode - toggle to test feel (Open Question #1 in the GDD)")]
-    public bool autoFire = false; // false = hold-to-fire, true = fires automatically while aiming
+    public bool autoFire = false; 
 
     private Player player;
     private Weapon weapon;
@@ -57,7 +57,7 @@ public class PlayerController : MonoBehaviour
         if (Gamepad.current != null)
             input = Gamepad.current.leftStick.ReadValue();
 
-        // Keyboard fallback (WASD) so you can test without a controller plugged in
+     
         if (input == Vector2.zero && Keyboard.current != null)
         {
             float x = (Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed ? 1 : 0);
@@ -75,7 +75,7 @@ public class PlayerController : MonoBehaviour
         if (Gamepad.current != null)
             input = Gamepad.current.rightStick.ReadValue();
 
-        // Mouse fallback: aim toward the mouse position on the ground plane
+        
         if (input == Vector2.zero && Mouse.current != null && cachedCamera != null)
         {
             Ray ray = cachedCamera.ScreenPointToRay(Mouse.current.position.ReadValue());

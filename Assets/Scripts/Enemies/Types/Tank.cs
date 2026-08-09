@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Tank : Enemy
 {
-    public float moveSpeed = 1.5f; // slower than MeleeChaser
+    public float moveSpeed = 1.5f; 
 
     protected override void Tick()
     {
