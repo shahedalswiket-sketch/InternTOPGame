@@ -3,14 +3,17 @@ using UnityEngine;
 public class Weapon : MonoBehaviour
 {
     [Header("Stats")]
-    public float fireRate = 3f;      
+    public float fireRate = 3f;    
     public int bulletCount = 1;      
     public float spreadAngle = 10f; 
+    public float damage = 1f;      
 
     [Header("Setup")]
     public Projectile projectilePrefab;
     public Transform muzzle;
     public int poolPrewarm = 20;
+    public Animator animator;
+    public ParticleSystem muzzleFlash; 
 
     private ObjectPool<Projectile> pool;
     private float cooldownTimer;
@@ -25,7 +28,6 @@ public class Weapon : MonoBehaviour
         if (cooldownTimer > 0f)
             cooldownTimer -= Time.deltaTime;
     }
-
 
     public void TryFire(Vector2 aimDirection)
     {
@@ -49,8 +51,16 @@ public class Weapon : MonoBehaviour
             Projectile p = pool.Get();
             p.Init(pool);
             p.direction = dir;
+            p.damage = damage;
             p.transform.position = muzzle != null ? muzzle.position : transform.position;
             p.transform.rotation = Quaternion.identity;
         }
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayShoot();
+        if (animator != null)
+            animator.SetTrigger("Shoot");
+        if (muzzleFlash != null)
+            muzzleFlash.Play();
     }
 }

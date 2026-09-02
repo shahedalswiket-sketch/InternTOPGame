@@ -1,0 +1,1 @@
+public enum UpgradeCategory { Health, Speed, Weapon }

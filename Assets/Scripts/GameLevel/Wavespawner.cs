@@ -15,9 +15,9 @@ public class Wave
     public List<EnemySpawnEntry> enemies = new List<EnemySpawnEntry>();
 }
 
-public class Wavespawner : MonoBehaviour
+public class WaveSpawner : MonoBehaviour
 {
-    [Header("Waves (in order)")]
+    [Header("Waves (in order) - design these per GDD section 6b's tier table")]
     public List<Wave> waves = new List<Wave>();
 
     [Header("Spawn Points")]
@@ -25,7 +25,6 @@ public class Wavespawner : MonoBehaviour
 
     public int waveCount => waves.Count;
 
-  
     public System.Action OnAllWavesCleared;
 
     private int currentWaveIndex = -1;

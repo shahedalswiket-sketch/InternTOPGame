@@ -5,7 +5,7 @@ public class RangedShooter : Enemy
     [Header("Ranged Behaviour")]
     public float preferredDistance = 6f;
     public float moveSpeed = 2f;
-    public float fireInterval = 5f; // shot every 5 seconds
+    public float fireInterval = 5f; //shot every 5 seconds
 
     [Header("Projectile Setup")]
     public Projectile projectilePrefab;
@@ -68,7 +68,7 @@ public class RangedShooter : Enemy
         if (Physics.Raycast(origin, toPlayer.normalized, out RaycastHit hit, distance))
             return hit.collider.CompareTag("Player");
 
-        return true; 
+        return true;
     }
 
     private void Fire(Vector2 direction)

@@ -10,10 +10,12 @@ public class Projectile : MonoBehaviour
     [Tooltip("false = fired by the Player (hurts enemies). true = fired by an Enemy (hurts the player).")]
     public bool isEnemyProjectile = false;
 
+    [Header("VFX (optional - Week 3)")]
+    public GameObject impactVfxPrefab;
+
     private float timer;
     private ObjectPool<Projectile> pool;
 
-    
     public void Init(ObjectPool<Projectile> owningPool)
     {
         pool = owningPool;
@@ -43,6 +45,7 @@ public class Projectile : MonoBehaviour
     {
         if (other.CompareTag("Wall"))
         {
+            SpawnImpactVfx();
             ReturnToPool();
             return;
         }
@@ -51,14 +54,22 @@ public class Projectile : MonoBehaviour
         {
             Enemy enemy = other.GetComponent<Enemy>();
             if (enemy != null) enemy.TakeDamage(damage);
+            SpawnImpactVfx();
             ReturnToPool();
         }
         else if (isEnemyProjectile && other.CompareTag("Player"))
         {
             PlayerHealth ph = other.GetComponent<PlayerHealth>();
             if (ph != null) ph.TakeDamage(damage);
+            SpawnImpactVfx();
             ReturnToPool();
         }
+    }
+
+    private void SpawnImpactVfx()
+    {
+        if (impactVfxPrefab != null)
+            Instantiate(impactVfxPrefab, transform.position, Quaternion.identity);
     }
 
     private void ReturnToPool()

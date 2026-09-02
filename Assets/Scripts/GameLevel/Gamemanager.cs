@@ -1,8 +1,8 @@
 using UnityEngine;
 
-public class Gamemanager : MonoBehaviour
+public class GameManager : MonoBehaviour
 {
-    public static Gamemanager Instance { get; private set; }
+    public static GameManager Instance { get; private set; }
 
     [Header("State")]
     public int currentLevel = 1;
@@ -10,11 +10,19 @@ public class Gamemanager : MonoBehaviour
 
     [Header("References")]
     public LevelManager levelManager;
-    public Wavespawner waveSpawner;
+    public WaveSpawner waveSpawner;
     public PlayerHealth playerHealth;
+    public UpgradeSystem upgradeSystem;
 
-    // UIManager 
+    [Header("Boss (activated once currentLevel exceeds finalLevel)")]
+    public GameObject bossArena; 
+    public GameObject regularArena; 
+
     public System.Action<int> OnLevelChanged;
+    public System.Action<int, float> OnGameOver; 
+    public System.Action<float> OnGameWon;       
+
+    private float runStartTime;
 
     private void Awake()
     {
@@ -27,6 +35,8 @@ public class Gamemanager : MonoBehaviour
             waveSpawner.OnAllWavesCleared += HandleArenaCleared;
         if (playerHealth != null)
             playerHealth.OnDied += GameOver;
+        if (upgradeSystem != null)
+            upgradeSystem.OnUpgradeApplied += NextLevel;
     }
 
     private void OnDisable()
@@ -35,17 +45,24 @@ public class Gamemanager : MonoBehaviour
             waveSpawner.OnAllWavesCleared -= HandleArenaCleared;
         if (playerHealth != null)
             playerHealth.OnDied -= GameOver;
+        if (upgradeSystem != null)
+            upgradeSystem.OnUpgradeApplied -= NextLevel;
     }
 
     private void Start()
     {
-        StartRun();
+     
     }
 
     public void StartRun()
     {
         currentLevel = 1;
         Time.timeScale = 1f;
+        runStartTime = Time.time;
+
+        if (bossArena != null) bossArena.SetActive(false);
+        if (regularArena != null) regularArena.SetActive(true);
+
         OnLevelChanged?.Invoke(currentLevel);
         levelManager?.LoadArena();
         waveSpawner?.StartWaves();
@@ -54,8 +71,11 @@ public class Gamemanager : MonoBehaviour
     private void HandleArenaCleared()
     {
         levelManager?.UnlockDoor();
-   
-        NextLevel();
+
+        if (upgradeSystem != null)
+            upgradeSystem.OfferChoices(); 
+        else
+            NextLevel(); 
     }
 
     public void NextLevel()
@@ -64,8 +84,7 @@ public class Gamemanager : MonoBehaviour
 
         if (currentLevel > finalLevel)
         {
-       
-            Debug.Log("Reached the end of the greybox loop - boss arena not built yet.");
+            StartBossFight();
             return;
         }
 
@@ -74,9 +93,37 @@ public class Gamemanager : MonoBehaviour
         waveSpawner?.StartWaves();
     }
 
+    private void StartBossFight()
+    {
+        Debug.Log("Level 20 cleared - starting the boss fight.");
+
+        if (regularArena != null) regularArena.SetActive(false);
+        if (bossArena != null) bossArena.SetActive(true);
+
+      
+    }
+
+    
+    public void WinGame()
+    {
+        float timeSurvived = Time.time - runStartTime;
+        Debug.Log("You Win! Time: " + timeSurvived.ToString("F1") + "s");
+        Time.timeScale = 0f;
+        OnGameWon?.Invoke(timeSurvived);
+    }
+
     public void GameOver()
     {
-        Debug.Log("Game Over - reached level " + currentLevel);
+        float timeSurvived = Time.time - runStartTime;
+        Debug.Log("Game Over - reached level " + currentLevel + " - Time: " + timeSurvived.ToString("F1") + "s");
         Time.timeScale = 0f; 
+        OnGameOver?.Invoke(currentLevel, timeSurvived);
+    }
+
+    
+    public void RestartRun()
+    {
+        UnityEngine.SceneManagement.SceneManager.LoadScene(
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
     }
 }

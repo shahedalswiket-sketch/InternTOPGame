@@ -18,8 +18,11 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Awake()
     {
         rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
-        gameObject.tag = "Enemy"; // make sure the "Enemy" tag exists in Tag Manager first
+        rb.useGravity = false;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX
+                        | RigidbodyConstraints.FreezeRotationZ
+                        | RigidbodyConstraints.FreezePositionY;
+        gameObject.tag = "Enemy"; 
     }
 
     protected virtual void Start()
@@ -35,7 +38,6 @@ public abstract class Enemy : MonoBehaviour
         Tick();
     }
 
-    // Each enemy implement hereeeee 
     protected abstract void Tick();
 
     public virtual void TakeDamage(float amount)
@@ -43,6 +45,14 @@ public abstract class Enemy : MonoBehaviour
         if (state == EnemyState.Dead) return;
 
         hp -= amount;
+
+        if (DamagePopupSpawner.Instance != null)
+            DamagePopupSpawner.Instance.Spawn(transform.position, amount);
+        if (CameraFollow.Instance != null)
+            CameraFollow.Instance.Shake(0.05f, 0.05f);
+        if (HitStopManager.Instance != null)
+            HitStopManager.Instance.DoHitStop(0.03f);
+
         if (hp <= 0f)
             Die();
     }
@@ -50,7 +60,14 @@ public abstract class Enemy : MonoBehaviour
     protected virtual void Die()
     {
         state = EnemyState.Dead;
-        // bbbb Later --- Need complete 
+
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlayEnemyDeath();
+        if (CameraFollow.Instance != null)
+            CameraFollow.Instance.Shake(0.1f, 0.12f);
+        if (HitStopManager.Instance != null)
+            HitStopManager.Instance.DoHitStop(0.06f);
+
         Destroy(gameObject, 0.1f);
     }
 

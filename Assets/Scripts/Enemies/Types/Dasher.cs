@@ -5,7 +5,7 @@ public class Dasher : Enemy
     private enum DasherPhase { Approach, Telegraph, Dash, Recover }
 
     [Header("Dasher Behaviour")]
-    public float approachDistance = 5f; //    range  the player
+    public float approachDistance = 5f;
     public float approachSpeed = 3f;
     public float telegraphDuration = 1f; 
     public float dashSpeed = 14f;
@@ -22,18 +22,10 @@ public class Dasher : Enemy
 
         switch (phase)
         {
-            case DasherPhase.Approach:
-                DoApproach();
-                break;
-            case DasherPhase.Telegraph:
-                DoTelegraph();
-                break;
-            case DasherPhase.Dash:
-                DoDash();
-                break;
-            case DasherPhase.Recover:
-                DoRecover();
-                break;
+            case DasherPhase.Approach: DoApproach(); break;
+            case DasherPhase.Telegraph: DoTelegraph(); break;
+            case DasherPhase.Dash: DoDash(); break;
+            case DasherPhase.Recover: DoRecover(); break;
         }
     }
 
@@ -69,11 +61,9 @@ public class Dasher : Enemy
     private void DoTelegraph()
     {
         state = EnemyState.Attack;
-      
 
         Vector3 vel = rb.linearVelocity;
-        vel.x = 0f;
-        vel.z = 0f;
+        vel.x = 0f; vel.z = 0f;
         rb.linearVelocity = vel;
 
         phaseTimer -= Time.deltaTime;
@@ -104,8 +94,7 @@ public class Dasher : Enemy
         state = EnemyState.Chase;
 
         Vector3 vel = rb.linearVelocity;
-        vel.x = 0f;
-        vel.z = 0f;
+        vel.x = 0f; vel.z = 0f;
         rb.linearVelocity = vel;
 
         phaseTimer -= Time.deltaTime;

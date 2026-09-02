@@ -44,6 +44,9 @@ public class PlayerController : MonoBehaviour
 
         bool fireHeld = ReadFireInput();
 
+        if (player.animator != null)
+            player.animator.SetBool("IsShooting", fireHeld);
+
         if (autoFire && isAiming)
             weapon.TryFire(player.GetAimDirection());
         else if (!autoFire && fireHeld)
@@ -57,7 +60,6 @@ public class PlayerController : MonoBehaviour
         if (Gamepad.current != null)
             input = Gamepad.current.leftStick.ReadValue();
 
-     
         if (input == Vector2.zero && Keyboard.current != null)
         {
             float x = (Keyboard.current.dKey.isPressed ? 1 : 0) - (Keyboard.current.aKey.isPressed ? 1 : 0);
@@ -75,7 +77,6 @@ public class PlayerController : MonoBehaviour
         if (Gamepad.current != null)
             input = Gamepad.current.rightStick.ReadValue();
 
-        
         if (input == Vector2.zero && Mouse.current != null && cachedCamera != null)
         {
             Ray ray = cachedCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
