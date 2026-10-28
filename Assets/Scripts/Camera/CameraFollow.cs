@@ -15,7 +15,7 @@ public class CameraFollow : MonoBehaviour
     private float shakeTimer;
     private float shakeMagnitude;
 
-    private void Awake()
+   private void Awake()
     {
         Instance = this;
     }
