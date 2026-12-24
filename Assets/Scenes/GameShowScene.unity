@@ -32310,7 +32310,6 @@ ParticleSystemRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: e823cd5b5d27c0f4b8256e7c12ee3e6d, type: 2}
-  - {fileID: 2100000, guid: bd4b177d3999a2848afd380b954a5b54, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -32505,7 +32504,7 @@ Transform:
   m_GameObject: {fileID: 4200433059739785448}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 16.356258, y: 0.063622475, z: 23.985998}
+  m_LocalPosition: {x: 16.25, y: 0.07, z: 23.985998}
   m_LocalScale: {x: 3.2086492, y: 0.09307482, z: 3.2086494}
   m_ConstrainProportionsScale: 0
   m_Children: []
