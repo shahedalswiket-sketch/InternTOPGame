@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 
-/// <summary>Builds a level: one arena template plus that level's obstacle layout. Owns the door.</summary>
 public class LevelManager : MonoBehaviour
 {
     [Header("The 3 arena templates")]
@@ -20,7 +19,7 @@ public class LevelManager : MonoBehaviour
             Destroy(Arena.gameObject);
         }
 
-        Arena = Instantiate(TemplateFor(data.arenaSize), transform);
+        Arena = Instantiate(data.customArena != null ? data.customArena : TemplateFor(data.arenaSize), transform);
         if (data.obstacleLayout != null) Instantiate(data.obstacleLayout, Arena.transform);
         Arena.SetLocked(true);
         Arena.exit.OnPlayerEntered += () => OnExitReached?.Invoke();

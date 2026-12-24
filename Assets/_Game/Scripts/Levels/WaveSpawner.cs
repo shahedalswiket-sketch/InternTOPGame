@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Spawns a level's waves one after another and reports when all are cleared.</summary>
+// spawns the waves and tells GameManager when they are all dead
 public class WaveSpawner : MonoBehaviour
 {
     public Player player;
@@ -27,7 +27,6 @@ public class WaveSpawner : MonoBehaviour
         StartCoroutine(RunWaves(level, arena));
     }
 
-    /// <summary>Stops spawning. Enemies already in the arena stay.</summary>
     public void StopWaves()
     {
         StopAllCoroutines();
@@ -39,6 +38,8 @@ public class WaveSpawner : MonoBehaviour
         for (WaveIndex = 0; WaveIndex < level.waves.Count; WaveIndex++)
         {
             yield return SpawnWave(level.waves[WaveIndex], level.statMultiplier, arena);
+            // uncomment to see in the Console: wave number
+            // Debug.Log("Wave " + (WaveIndex + 1) + "/" + level.waves.Count + "  enemies: " + alive.Count);
             while (alive.Count > 0) yield return null;
             yield return new WaitForSeconds(timeBetweenWaves);
         }
@@ -57,7 +58,7 @@ public class WaveSpawner : MonoBehaviour
             int groupSize = Mathf.Max(1, entry.enemyPrefab.stats.enemiesPerUnit);
             for (int i = 0; i < amount; i++)
             {
-                // Swarmers share a point as a group. Everyone else gets their own.
+                // swarmers spawn as a group
                 if (i % groupSize == 0) pointIndex++;
                 Vector3 point = points[(pointIndex - 1) % points.Count].position;
                 int ring = (pointIndex - 1) / points.Count * groupSize + i % groupSize;
@@ -80,7 +81,7 @@ public class WaveSpawner : MonoBehaviour
         }
     }
 
-    // Spawn points far enough from the player, in random order.
+    // far from the player, random order
     private List<Transform> ChoosePoints(Arena arena)
     {
         List<Transform> points = new List<Transform>();
@@ -97,7 +98,6 @@ public class WaveSpawner : MonoBehaviour
         return points;
     }
 
-    // First enemy stands on the point, the next ones around it, never inside a wall.
     private static Vector3 FreeSpotNear(Vector3 point, int index)
     {
         if (index == 0) return point;

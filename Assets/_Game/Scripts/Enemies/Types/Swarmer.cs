@@ -1,2 +1,2 @@
-/// <summary>A Melee Chaser that is fast, weak and spawns in groups. The difference is in its stats asset.</summary>
+// fast and weak, numbers are in SwarmerStats
 public class Swarmer : MeleeChaser { }

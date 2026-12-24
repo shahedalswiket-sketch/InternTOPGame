@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Attack 2: marks a lane on the floor, then charges down it.</summary>
+// runs in a straight line
 public class ChargeAttack : BossAttack
 {
     public float chargeSpeed = 15f;

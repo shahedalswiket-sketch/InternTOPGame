@@ -115,12 +115,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4c70c0cd7e3ec11777239a766d40ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterVisual
+  animator: {fileID: 0}
   model: {fileID: 8551426039260984112}
   hopHeight: 0.6
   hopsPerSecond: 1.6
   leanAngle: 12
   flies: 0
   rollsOnDash: 0
+  waddleAngle: 7
+  idleSquash: 0.03
+  peckAngle: 20
+  hopSounds:
+  - {fileID: 8300000, guid: c69827c1052454530bef979e115b482e, type: 3}
+  - {fileID: 8300000, guid: 7330bce8299914d64b535f013bc73813, type: 3}
+  - {fileID: 8300000, guid: 3b9ebb7ab17874521bb18cf30f271d57, type: 3}
+  attackSounds: []
+  deathSounds:
+  - {fileID: 8300000, guid: e028ac4594f69429ab8b0f297ad26b45, type: 3}
+  windupSound: {fileID: 8300000, guid: d66b10b65daf44adf8198d06a6a9d2c7, type: 3}
+  dashSound: {fileID: 8300000, guid: 9252e8fa39c35424aadec395c7fb01e6, type: 3}
+  volume: 0.6
 --- !u!114 &7361360449676896022
 MonoBehaviour:
   m_ObjectHideFlags: 0

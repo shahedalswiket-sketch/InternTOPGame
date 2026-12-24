@@ -2788,18 +2788,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4359ddafbe8571e47950cf37cd8e3320, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
-  shoot: {fileID: 8300000, guid: 8df37df6add5647a68b9f695e327e598, type: 3}
-  playerHit: {fileID: 8300000, guid: c69827c1052454530bef979e115b482e, type: 3}
+  shoot: {fileID: 8300000, guid: e731aae28d7ef49e1a76eca2a3c62500, type: 3}
+  playerHit: {fileID: 8300000, guid: f040b99a6188a47f8ba1210fdc0f1cb9, type: 3}
   footstep: {fileID: 8300000, guid: 9521b79024f8b4d23981b0eefe21e9d4, type: 3}
-  enemyHit: {fileID: 8300000, guid: 8a107f42015674a5e975d15c3e9ba79b, type: 3}
-  enemyDeath: {fileID: 8300000, guid: c1a141f9e505b47e08b83c9cf0db5d60, type: 3}
+  enemyHit: {fileID: 8300000, guid: 24936cb318ecb465cb5f628633d2f47d, type: 3}
+  enemyDeath: {fileID: 0}
   bossSlam: {fileID: 8300000, guid: bfb7451e951e04102acf753d1c02abe2, type: 3}
-  trap: {fileID: 8300000, guid: 01d0a3486283f403981eab77081251eb, type: 3}
+  trap: {fileID: 8300000, guid: 6af9693bdc5b046ffaad0c1866e7690b, type: 3}
   levelClear: {fileID: 8300000, guid: b6d5a242997b54b12927e3a6b6091c6f, type: 3}
   upgrade: {fileID: 8300000, guid: 8fc209dfb6e464c3ebb746839f5bc367, type: 3}
   win: {fileID: 8300000, guid: 7f59d028578614e4cbf64a455f42296b, type: 3}
   lose: {fileID: 8300000, guid: 9212b64f8618343cf90461126a9444ee, type: 3}
-  uiClick: {fileID: 8300000, guid: 77c370f84a07c47599d2d29fb3f72aaf, type: 3}
+  uiClick: {fileID: 8300000, guid: 5e080bf6ce78942d985df7c7d9e100b7, type: 3}
   sfxSource: {fileID: 2122080322}
   musicSource: {fileID: 2122080321}
 --- !u!1660057539 &9223372036854775807

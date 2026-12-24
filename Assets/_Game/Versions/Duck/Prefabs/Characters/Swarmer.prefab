@@ -112,12 +112,32 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4c70c0cd7e3ec11777239a766d40ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterVisual
+  animator: {fileID: 0}
   model: {fileID: 2721109837906554516}
   hopHeight: 0.35
   hopsPerSecond: 4.5
   leanAngle: 12
   flies: 0
   rollsOnDash: 0
+  waddleAngle: 16
+  idleSquash: 0.04
+  peckAngle: 35
+  hopSounds: []
+  attackSounds:
+  - {fileID: 8300000, guid: 71970bfae5d7b49d4b15f227ded1a6f5, type: 3}
+  - {fileID: 8300000, guid: 9f0a285239a5a45ff8afff097a90e1cd, type: 3}
+  - {fileID: 8300000, guid: ff07a1970ecf04d6ca69a71497c9dfe9, type: 3}
+  - {fileID: 8300000, guid: 74150c6ee5d29402b9159a0c3219abd8, type: 3}
+  deathSounds:
+  - {fileID: 8300000, guid: e731aae28d7ef49e1a76eca2a3c62500, type: 3}
+  - {fileID: 8300000, guid: 149e54ef03a044fd298678161ed486d6, type: 3}
+  - {fileID: 8300000, guid: 5e080bf6ce78942d985df7c7d9e100b7, type: 3}
+  - {fileID: 8300000, guid: 62475a76d24e24af1b94ed70f440e254, type: 3}
+  - {fileID: 8300000, guid: 84999cea1a5eb495ebe59d816939217d, type: 3}
+  - {fileID: 8300000, guid: 92da6cf56742a4d44b117e647a173ee1, type: 3}
+  windupSound: {fileID: 0}
+  dashSound: {fileID: 0}
+  volume: 0.35
 --- !u!114 &3606581679602243831
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>Moves and turns the player. Movement and aim are independent (twin-stick).</summary>
 [RequireComponent(typeof(StandardBody), typeof(PlayerHealth), typeof(Weapon))]
 public class Player : MonoBehaviour
 {
@@ -24,6 +23,8 @@ public class Player : MonoBehaviour
         MoveSpeed = stats.moveSpeed;
         Weapon.Setup(stats);
         Health.Setup(stats);
+        // uncomment to see in the Console: shows the player numbers at the start
+        // Debug.Log("Player ready  HP: " + Health.MaxHP + "  speed: " + MoveSpeed);
     }
 
     public void Move(Vector2 input)

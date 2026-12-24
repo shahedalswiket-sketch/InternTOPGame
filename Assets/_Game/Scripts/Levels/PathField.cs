@@ -1,14 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Finds the way around walls. The arena is split into 1-unit cells and every cell knows its
-/// distance to the goal, so a character just walks towards smaller numbers.
-/// With nothing in the way, characters simply walk straight at the goal.
-/// </summary>
+// grid path finding around the walls
 public class PathField
 {
-    // Long enough that a chaser commits to one side of a wall instead of turning back and forth.
     private const float RefreshSeconds = 0.6f;
 
     private class Field
@@ -21,7 +16,7 @@ public class PathField
 
     private readonly int width;
     private readonly int depth;
-    private readonly Dictionary<float, Field> fields = new Dictionary<float, Field>(); // one per body size
+    private readonly Dictionary<float, Field> fields = new Dictionary<float, Field>();
 
     public PathField(Vector2 arenaSize)
     {
@@ -29,7 +24,6 @@ public class PathField
         depth = Mathf.RoundToInt(arenaSize.y);
     }
 
-    /// <summary>Direction to walk from one point to reach another, for a body of this radius.</summary>
     public Vector3 Direction(Vector3 from, Vector3 to, float radius)
     {
         Vector3 straight = Flat(to - from);
@@ -39,7 +33,6 @@ public class PathField
         Vector2Int cell = CellOf(from);
         Vector3 best = straight;
 
-        // Follow the path a few cells ahead, as far as the walk there is clear.
         for (int step = 0; step < 6; step++)
         {
             Vector2Int next = LowestNeighbour(field, cell);
@@ -52,7 +45,7 @@ public class PathField
         return best.normalized;
     }
 
-    // Three lines: the middle of the body and both of its sides, so corners never catch it.
+    // checks the middle and both sides of the body
     private static bool CanWalkStraight(Vector3 from, Vector3 offset, float radius)
     {
         Vector3 start = from + Vector3.up * StandardBody.Height * 0.5f;
@@ -118,7 +111,7 @@ public class PathField
         return best;
     }
 
-    // The 8 cells around, without cutting across wall corners.
+    // 8 cells around, no cutting corners
     private IEnumerable<Vector2Int> Neighbours(Field field, Vector2Int cell)
     {
         for (int x = -1; x <= 1; x++)

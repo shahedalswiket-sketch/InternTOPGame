@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>A warning shape on the floor that fills up until the attack lands.</summary>
+// red warning on the floor before an attack
 public class Telegraph : MonoBehaviour
 {
     [Tooltip("Shows the whole danger area.")]
@@ -12,7 +12,6 @@ public class Telegraph : MonoBehaviour
     private float duration;
     private float elapsed;
 
-    /// <summary>A lane starting at a point.</summary>
     public static Telegraph Line(Telegraph prefab, Vector3 from, Vector3 direction, float length, float width, float time)
     {
         Telegraph telegraph = Instantiate(prefab, OnFloor(from), Quaternion.LookRotation(direction));
@@ -35,7 +34,6 @@ public class Telegraph : MonoBehaviour
     {
         elapsed += Time.deltaTime;
         float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
-        // Line prefabs have their pivot at the start, so scaling Z makes them grow forward.
         fill.localScale = isLine ? new Vector3(1f, 1f, t) : new Vector3(t, 1f, t);
         if (elapsed >= duration) Destroy(gameObject);
     }

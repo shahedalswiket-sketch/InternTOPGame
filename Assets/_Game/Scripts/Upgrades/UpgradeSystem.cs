@@ -2,10 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// After each cleared arena offers exactly 3 choices: one Health, one Speed, one Weapon.
-/// The weapon card is one of its two tracks at random, and tracks can mix during a run.
-/// </summary>
+// one health, one speed, one weapon card
 public class UpgradeSystem : MonoBehaviour
 {
     public Player player;
@@ -28,6 +25,8 @@ public class UpgradeSystem : MonoBehaviour
     public void Choose(Upgrade upgrade)
     {
         upgrade.Apply(player);
+        // uncomment to see in the Console: which card was picked
+        // Debug.Log("Upgrade: " + upgrade.displayName);
         Feedback.UpgradePicked(player.transform.position);
         OnUpgradeApplied?.Invoke();
     }

@@ -1,7 +1,6 @@
 using System.Collections;
 using UnityEngine;
 
-/// <summary>Freezes the game for a few hundredths of a second on heavy hits.</summary>
 public class HitStopManager : MonoBehaviour
 {
     public static HitStopManager Instance { get; private set; }

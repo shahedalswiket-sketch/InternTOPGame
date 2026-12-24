@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Reuses bullets instead of creating and destroying them. One pool per bullet prefab.</summary>
+// reuses bullets instead of Instantiate/Destroy
 public class ProjectilePool : MonoBehaviour
 {
     public static ProjectilePool Instance { get; private set; }

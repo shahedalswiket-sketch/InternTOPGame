@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-/// <summary>Play opens the 20 levels. Phase 1 opens the Week 1 milestone scene.</summary>
 public class MainMenu : MonoBehaviour
 {
     public Button playButton;

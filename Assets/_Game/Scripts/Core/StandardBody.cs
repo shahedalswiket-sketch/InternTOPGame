@@ -1,12 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// The one collider size shared by every character.
-/// Player and all 5 minions: capsule 1 unit wide, 2 units tall, pivot at the feet.
-/// The boss uses exactly double. Never edit the CapsuleCollider or the root scale by hand:
-/// this component writes the standard values back. To make a character look bigger or
-/// smaller, scale its "Model" child instead.
-/// </summary>
+// same collider for everyone, boss is x2. To resize a character scale its Model child
 [RequireComponent(typeof(CapsuleCollider), typeof(Rigidbody))]
 public class StandardBody : MonoBehaviour
 {

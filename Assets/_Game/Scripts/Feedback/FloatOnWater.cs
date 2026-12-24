@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Scenery that bobs and rocks on the sea. Looks only, it has no collider.</summary>
+// floating props
 public class FloatOnWater : MonoBehaviour
 {
     public float bobHeight = 0.35f;
@@ -17,7 +17,7 @@ public class FloatOnWater : MonoBehaviour
     {
         startPosition = transform.localPosition;
         startRotation = transform.localRotation;
-        offset = Random.value * 10f; // so they never move together
+        offset = Random.value * 10f;
     }
 
     private void Update()

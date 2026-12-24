@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-/// <summary>Enlarges the button that is selected, so gamepad players see where they are.</summary>
 public class SelectedScale : MonoBehaviour, ISelectHandler, IDeselectHandler, IPointerEnterHandler
 {
     public float selectedScale = 1.08f;

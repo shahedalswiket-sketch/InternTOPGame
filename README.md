@@ -64,7 +64,7 @@
 
 | السين | النسخة | ملفاتها |
 |---|---|---|
-| `1_Prototype` | الشكل القبيح: كولايدرات وألوان بس | `Assets/_Game/Versions/Prototype` |
+| `1_Prototype` | كولايدر فاضي بخطوط، بدون أي مجسم | `Assets/_Game/Versions/Prototype` |
 | `2_Original` | اللعبة الأصلية | `Assets/_Game` |
 | `3_Duck` | نسخة البط والبحر | `Assets/_Game/Versions/Duck` |
 
@@ -72,3 +72,29 @@
 - السكربتات وأرقام الشخصيات (`Data/Characters`) والترقيات مشتركة، فتعديلها يغير الثلاث.
 - `2_Original` نسخة من `_Game/Scenes/MainMenu`. زر Main Menu داخل اللعب يرجع لـ `MainMenu`.
 - سكربت `_Game/Editor/BuildScenes` يضيف السينات لقائمة Build Settings لحاله.
+
+## الـ Console
+
+في السكربتات أسطر `Debug.Log` جاهزة ومقفلة بكومنت. تبغى السطر يطلع في الـ Console؟ شيل `//` اللي قبل `Debug.Log` واحفظ. أهمها:
+
+| أبغى أشوف | السكربت |
+|---|---|
+| دم اللاعب والضرر | `Player/PlayerHealth` |
+| مين طلع ومين مات ودم الأعداء | `Enemies/Enemy` |
+| هجمات البوس | `Enemies/Boss/Boss` |
+| اندفاع الـ Dasher وطلقات الـ Shooter | `Enemies/Types/` |
+| رقم اللفل والفوز والخسارة | `Core/GameManager` |
+| الموجات | `Levels/WaveSpawner` |
+| الترقية اللي اخترتها | `Upgrades/UpgradeSystem` |
+
+## أجواء نسخة البط
+
+| اللفلات | الساحة (داخل `Versions/Duck/Prefabs/Arenas`) |
+|---|---|
+| 1 إلى 4، و7 و9 و10 | البحر: `Arena_Small` و `Arena_Medium` |
+| 5 و6 و8، و11 إلى 15 | الألعاب: `Arena_Toys_...` |
+| 16 إلى 19 | السما: `Arena_Sky_...` |
+| 20 | البوس: `Arena_Boss_Large` |
+
+- تغيير ساحة لفل: `Versions/Duck/Data/Levels` ثم اللفل، وخانة `Custom Arena`.
+- أصوات كل شخصية وحركتها: البريفاب حقها ثم `Hop Visual`. باقي الأصوات في `AudioManager` داخل السين.

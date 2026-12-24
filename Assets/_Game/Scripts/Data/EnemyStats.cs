@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>What the level's stat multiplier changes for this enemy (GDD 6b table).</summary>
 public enum MultipliedStat { HP, HPAndFireRate, Amount, None }
 
 [CreateAssetMenu(fileName = "EnemyStats", menuName = "Game/Enemy Stats")]

@@ -17,11 +17,12 @@ public class Wave
     public List<WaveEntry> enemies = new List<WaveEntry>();
 }
 
-/// <summary>Everything that makes one level different. One asset per level.</summary>
 [CreateAssetMenu(fileName = "Level", menuName = "Game/Level Data")]
 public class LevelData : ScriptableObject
 {
     public ArenaSize arenaSize = ArenaSize.Small;
+    [Tooltip("Optional: a special arena for this level. Empty = the normal one for its size.")]
+    public Arena customArena;
     [Tooltip("Prefab holding this level's walls and traps. Open it to move them.")]
     public GameObject obstacleLayout;
     [Tooltip("Multiplies each enemy's own scaling stat (see its EnemyStats asset).")]

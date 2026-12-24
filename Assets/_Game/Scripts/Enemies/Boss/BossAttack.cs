@@ -1,8 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// One boss attack: a windup with a warning on the floor, then the attack itself.
-/// </summary>
 public abstract class BossAttack : MonoBehaviour
 {
     public float windupTime = 1f;
@@ -29,7 +26,6 @@ public abstract class BossAttack : MonoBehaviour
         ShowTelegraph(toPlayer);
     }
 
-    /// <summary>Returns the velocity the boss should move with this step.</summary>
     public Vector3 Tick(float deltaTime)
     {
         if (!striking)

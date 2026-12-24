@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Attack 1: rings of bullets in every direction. Dodge through the gaps or hide behind walls.</summary>
+// rings of bullets
 public class BurstAttack : BossAttack
 {
     public Projectile projectilePrefab;
@@ -37,7 +37,7 @@ public class BurstAttack : BossAttack
     private void FireRing()
     {
         float step = 360f / bulletsPerRing;
-        float offset = ringsLeft % 2 == 0 ? step * 0.5f : 0f; // odd rings fill the gaps
+        float offset = ringsLeft % 2 == 0 ? step * 0.5f : 0f;
         Vector3 center = transform.position + Vector3.up;
         for (int i = 0; i < bulletsPerRing; i++)
         {

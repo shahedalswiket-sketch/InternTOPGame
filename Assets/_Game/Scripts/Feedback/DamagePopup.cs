@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>A number that floats up and fades out.</summary>
 [RequireComponent(typeof(TextMeshPro))]
 public class DamagePopup : MonoBehaviour
 {

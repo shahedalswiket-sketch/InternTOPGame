@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Ordered list of levels. A shorter list loops until level 20 (used by Phase 1).</summary>
+// short lists loop until level 20 (Phase 1 uses 5)
 [CreateAssetMenu(fileName = "LevelSet", menuName = "Game/Level Set")]
 public class LevelSet : ScriptableObject
 {

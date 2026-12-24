@@ -5,10 +5,7 @@ using UnityEngine.SceneManagement;
 
 public enum GameState { Fighting, ChoosingUpgrade, ExitOpen, Won, Lost }
 
-/// <summary>
-/// Runs the core loop: enter arena, clear waves, door opens, pick an upgrade,
-/// walk through the exit, next level ... level 20 boss, win or lose, restart.
-/// </summary>
+// waves > door opens > upgrade > next level, boss at 20
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
@@ -79,6 +76,8 @@ public class GameManager : MonoBehaviour
         State = GameState.Fighting;
 
         LevelData data = levelSet.GetLevel(CurrentLevel);
+        // uncomment to see in the Console: level number and arena
+        // Debug.Log("Level " + CurrentLevel + "  " + data.arenaSize + "  x" + data.statMultiplier);
         ProjectilePool.Instance.ReturnAll();
         levelManager.LoadLevel(data);
         player.Teleport(levelManager.Arena.playerStart.position);
@@ -97,6 +96,8 @@ public class GameManager : MonoBehaviour
     private void HandleArenaCleared()
     {
         if (State != GameState.Fighting || PlayerHealth.IsDead) return;
+        // uncomment to see in the Console
+        // Debug.Log("Level " + CurrentLevel + " cleared");
 
         ProjectilePool.Instance.ReturnAll();
 
@@ -134,6 +135,8 @@ public class GameManager : MonoBehaviour
     {
         if (State == GameState.Won || State == GameState.Lost) return;
         State = GameState.Lost;
+        // uncomment to see in the Console
+        // Debug.Log("Game over at level " + CurrentLevel);
         waveSpawner.StopWaves();
         StartCoroutine(LoseRoutine());
     }
@@ -148,6 +151,8 @@ public class GameManager : MonoBehaviour
     private IEnumerator WinRoutine()
     {
         State = GameState.Won;
+        // uncomment to see in the Console
+        // Debug.Log("You win! time: " + RunTime);
         PlayerHealth.SetInvulnerable(true);
         if (AudioManager.Instance != null) AudioManager.Instance.PlayWin();
         yield return new WaitForSeconds(delayBeforeResults);

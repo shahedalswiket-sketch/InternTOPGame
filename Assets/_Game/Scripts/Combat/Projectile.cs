@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>A pooled bullet. The prefab's layer decides who it can hit.</summary>
+// bullets come from ProjectilePool, the layer decides who gets hit
 [RequireComponent(typeof(Rigidbody), typeof(SphereCollider))]
 public class Projectile : MonoBehaviour
 {
@@ -43,7 +43,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (!InFlight) return; // already hit something this step
+        if (!InFlight) return; // already hit something
 
         if (other.TryGetComponent(out Enemy enemy))
         {

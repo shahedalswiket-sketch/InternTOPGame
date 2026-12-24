@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>The pistol. Upgrades raise its fire rate or its bullet count.</summary>
 public class Weapon : MonoBehaviour
 {
     public const int MaxBullets = 7;
@@ -40,11 +39,13 @@ public class Weapon : MonoBehaviour
         }
 
         visual.PlayAttack();
+        // uncomment to see in the Console: every shot (a lot of lines)
+        // Debug.Log("Shot " + BulletCount + " bullets, fire rate " + FireRate);
         Feedback.Shoot(muzzleFlashPrefab, muzzle.position, direction);
         return true;
     }
 
-    // Standing against a wall must not let the muzzle poke through to the other side.
+    // so you cant shoot through a wall when standing next to it
     private Vector3 MuzzlePosition()
     {
         Vector3 chest = transform.position + Vector3.up * muzzle.position.y;

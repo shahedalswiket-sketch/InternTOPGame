@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>Top-down camera: follows the player smoothly and shakes on hits.</summary>
 [RequireComponent(typeof(Camera))]
 public class CameraFollow : MonoBehaviour
 {
@@ -34,7 +33,7 @@ public class CameraFollow : MonoBehaviour
 
     public void Shake(float seconds, float strength)
     {
-        if (shakeTime > 0f && strength < shakeStrength) return; // keep the stronger shake
+        if (shakeTime > 0f && strength < shakeStrength) return;
         shakeTime = seconds;
         shakeStrength = strength;
     }

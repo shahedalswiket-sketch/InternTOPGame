@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 
-/// <summary>In-game display: health bar, level counter and, on level 20, the boss bar.</summary>
 public class HUD : MonoBehaviour
 {
     public GameManager gameManager;

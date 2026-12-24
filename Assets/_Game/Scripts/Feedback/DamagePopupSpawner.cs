@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Pool of floating damage numbers.</summary>
 public class DamagePopupSpawner : MonoBehaviour
 {
     public static DamagePopupSpawner Instance { get; private set; }

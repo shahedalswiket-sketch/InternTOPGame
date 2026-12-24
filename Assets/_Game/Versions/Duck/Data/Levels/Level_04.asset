@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level_04
   m_EditorClassIdentifier: Assembly-CSharp::LevelData
   arenaSize: 0
+  customArena: {fileID: 0}
   obstacleLayout: {fileID: 1938195837191516250, guid: 065012bafb05db1ee22d9fa753459346, type: 3}
   statMultiplier: 1
   waves:

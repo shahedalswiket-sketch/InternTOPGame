@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Level 20 boss. Walks at the player and cycles through its 3 attacks, each with a warning first.</summary>
+// level 20
 public class Boss : Enemy
 {
     [Tooltip("The 3 attack components on this object.")]
@@ -45,7 +45,7 @@ public class Boss : Enemy
         if (restTimer <= 0f) StartAttack(PickAttack());
     }
 
-    // Any attack except the previous one, so the fight never repeats itself back to back.
+    // not the same attack twice in a row
     private int PickAttack()
     {
         int index = Random.Range(0, attacks.Length - (lastIndex >= 0 ? 1 : 0));
@@ -57,6 +57,8 @@ public class Boss : Enemy
     {
         lastIndex = index;
         current = attacks[index];
+        // uncomment to see in the Console: which attack the boss picked
+        // Debug.Log("Boss attack: " + current.GetType().Name);
         current.Begin(ToTarget());
     }
 

@@ -2,7 +2,6 @@ using UnityEngine;
 
 public enum UpgradeCategory { Health, Speed, Weapon }
 
-/// <summary>One card on the upgrade screen.</summary>
 public abstract class Upgrade : ScriptableObject
 {
     public string displayName = "Upgrade";

@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>Physics layers used by the game (Project Settings > Tags and Layers).</summary>
 public static class Layers
 {
     public static readonly int Player = LayerMask.NameToLayer("Player");

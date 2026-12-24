@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Anything placed in an arena layout. Keeps itself snapped to the 1-unit grid while editing.</summary>
+// snaps to the grid in the editor
 [ExecuteAlways]
 public abstract class Obstacle : MonoBehaviour
 {

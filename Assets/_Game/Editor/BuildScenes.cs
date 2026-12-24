@@ -2,10 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 
-/// <summary>
-/// Keeps every game scene in the Build Settings, so the menu buttons can always open them.
-/// Only adds scenes that are missing. It never removes or reorders anything.
-/// </summary>
+// adds the game scenes to Build Settings if they are missing
 [InitializeOnLoad]
 public static class BuildScenes
 {
@@ -26,7 +23,7 @@ public static class BuildScenes
             foreach (string file in Directory.GetFiles(folder, "*.unity", SearchOption.AllDirectories))
             {
                 string path = file.Replace('\\', '/');
-                if (path.Contains("/AssetShowcase/")) continue; // demo scenes of the asset packs
+                if (path.Contains("/AssetShowcase/")) continue;
                 if (!scenes.Exists(s => s.path == path)) scenes.Add(new EditorBuildSettingsScene(path, true));
             }
         }

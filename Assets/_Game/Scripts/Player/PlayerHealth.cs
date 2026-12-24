@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 
-/// <summary>Player health, exactly as GDD section 6a describes it.</summary>
 public class PlayerHealth : MonoBehaviour
 {
     public CharacterVisual visual;
@@ -11,9 +10,7 @@ public class PlayerHealth : MonoBehaviour
     public bool IsDead { get; private set; }
     public bool IsInvincible => invulnerable || iFrameTimer > 0f;
 
-    /// <summary>Raised on every change: current, max.</summary>
     public event Action<float, float> OnHealthChanged;
-    /// <summary>Raised only when damage is taken, for the bar flash and shake.</summary>
     public event Action OnDamaged;
     public event Action OnDied;
 
@@ -37,7 +34,6 @@ public class PlayerHealth : MonoBehaviour
         visual.SetTint(tinted ? new Color(1f, 0.35f, 0.35f) : Color.white);
     }
 
-    /// <summary>The only way the player loses health: contact, projectiles and traps all call this.</summary>
     public void TakeDamage(float amount)
     {
         if (IsDead || IsInvincible || amount <= 0f) return;
@@ -49,12 +45,13 @@ public class PlayerHealth : MonoBehaviour
         OnDamaged?.Invoke();
 
         Feedback.PlayerHit(transform.position, amount);
+        // uncomment to see in the Console: shows the damage and the HP left
+        // Debug.Log("Player hit -" + amount + "  HP: " + CurrentHP + "/" + MaxHP);
 
         if (CurrentHP <= 0f) Die();
         else visual.PlayHit();
     }
 
-    /// <summary>Raises max HP and heals to the new maximum.</summary>
     public void ApplyHealthUpgrade(float amount)
     {
         MaxHP += amount;
@@ -67,6 +64,8 @@ public class PlayerHealth : MonoBehaviour
     private void Die()
     {
         IsDead = true;
+        // uncomment to see in the Console
+        // Debug.Log("Player died");
         iFrameTimer = 0f;
         visual.SetTint(Color.white);
         visual.PlayDeath();

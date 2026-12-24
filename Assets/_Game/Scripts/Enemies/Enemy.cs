@@ -3,10 +3,7 @@ using UnityEngine;
 
 public enum EnemyState { Idle, Chase, Attack, Dead }
 
-/// <summary>
-/// Base class for all minions and the boss: health, contact damage, a small state machine
-/// and movement that steers around walls. Each type only decides what to do in Tick().
-/// </summary>
+// base for all enemies, each type writes its own Tick
 [RequireComponent(typeof(StandardBody))]
 public abstract class Enemy : MonoBehaviour
 {
@@ -29,7 +26,6 @@ public abstract class Enemy : MonoBehaviour
     private float bodyRadius;
     private PathField paths;
 
-    /// <summary>Called by the spawner right after the enemy is created.</summary>
     public virtual void Init(Player target, float statMultiplier, PathField pathField)
     {
         Target = target;
@@ -39,6 +35,8 @@ public abstract class Enemy : MonoBehaviour
         Body = GetComponent<Rigidbody>();
         bodyRadius = GetComponent<StandardBody>().WorldRadius;
         paths = pathField;
+        // uncomment to see in the Console: who spawned and how much HP
+        // Debug.Log(name + " spawned  HP: " + MaxHP);
         State = EnemyState.Chase;
     }
 
@@ -58,8 +56,6 @@ public abstract class Enemy : MonoBehaviour
 
     protected abstract void Tick(float deltaTime);
 
-    // ---- Helpers for the enemy types -------------------------------------------------
-
     protected Vector3 ToTarget()
     {
         Vector3 offset = Target.transform.position - transform.position;
@@ -73,7 +69,6 @@ public abstract class Enemy : MonoBehaviour
         if (direction.sqrMagnitude > 0.001f) facing = direction.normalized;
     }
 
-    /// <summary>Walks to the player: straight when the way is clear, around walls when it is not.</summary>
     protected void WalkToTarget(float speed)
     {
         desiredVelocity = paths.Direction(transform.position, Target.transform.position, bodyRadius) * speed;
@@ -92,8 +87,6 @@ public abstract class Enemy : MonoBehaviour
         return !Physics.SphereCast(origin, bodyRadius * 0.9f, direction, out _, distance, Layers.WallMask);
     }
 
-    // ---- Damage ----------------------------------------------------------------------
-
     public virtual void TakeDamage(float amount)
     {
         if (State == EnemyState.Dead) return;
@@ -101,6 +94,8 @@ public abstract class Enemy : MonoBehaviour
         CurrentHP = Mathf.Max(0f, CurrentHP - amount);
         OnHealthChanged?.Invoke(CurrentHP, MaxHP);
         Feedback.EnemyHit(transform.position, amount);
+        // uncomment to see in the Console: enemy HP after each hit
+        // Debug.Log(name + " HP: " + CurrentHP + "/" + MaxHP);
 
         if (CurrentHP <= 0f) Die();
         else visual.FlashHit();
@@ -108,6 +103,8 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Die()
     {
+        // uncomment to see in the Console: who died
+        // Debug.Log(name + " died");
         State = EnemyState.Dead;
         Body.linearVelocity = Vector3.zero;
         Body.isKinematic = true;

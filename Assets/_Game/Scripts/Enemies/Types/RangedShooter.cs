@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Keeps its distance and fires one slow projectile at fixed intervals.</summary>
+// keeps distance and shoots
 public class RangedShooter : Enemy
 {
     public Projectile projectilePrefab;
@@ -13,7 +13,7 @@ public class RangedShooter : Enemy
     {
         base.Init(target, statMultiplier, pathField);
         fireInterval = stats.ScaledFireInterval(statMultiplier);
-        // Random first delay so a group does not shoot in one volley.
+        // so they dont all shoot together
         fireTimer = Random.Range(0.3f, 0.6f) * fireInterval;
     }
 
@@ -40,6 +40,8 @@ public class RangedShooter : Enemy
         if (fireTimer > 0f || !seesPlayer) return;
 
         fireTimer = fireInterval;
+        // uncomment to see in the Console: when the shooter fires
+        // Debug.Log(name + " shot at the player, distance " + distance);
         Vector3 origin = transform.position + toTarget.normalized * 0.7f + Vector3.up * muzzle.localPosition.y;
         ProjectilePool.Instance.Fire(projectilePrefab, origin, toTarget.normalized,
             stats.projectileSpeed, stats.projectileDamage);

@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-/// <summary>
-/// Reads input. Gamepad: left stick moves, right stick aims, trigger fires.
-/// Keyboard and mouse work too: WASD, mouse aim, left button fires.
-/// </summary>
+// gamepad: left stick move, right stick aim. Also WASD + mouse
 [RequireComponent(typeof(Player))]
 public class PlayerController : MonoBehaviour
 {
@@ -72,7 +69,7 @@ public class PlayerController : MonoBehaviour
     {
         if (mainCamera == null) return Vector2.zero;
         Ray ray = mainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-        // Aim on the plane the bullets fly on, so shots go where the cursor points.
+        // aim at bullet height
         Plane plane = new Plane(Vector3.up, player.Weapon.muzzle.position);
         if (!plane.Raycast(ray, out float distance)) return Vector2.zero;
         Vector3 direction = ray.GetPoint(distance) - transform.position;

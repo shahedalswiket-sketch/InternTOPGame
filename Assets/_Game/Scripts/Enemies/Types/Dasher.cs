@@ -1,9 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// Gets in range, saves the player's position, waits about a second,
-/// then dashes in a straight line to the saved position.
-/// </summary>
+// saves the player position, waits, then dashes to it
 public class Dasher : Enemy
 {
     private enum Phase { Approach, Windup, Dash, Recover }
@@ -47,6 +44,8 @@ public class Dasher : Enemy
     private void BeginWindup()
     {
         phase = Phase.Windup;
+        // uncomment to see in the Console: dasher is about to dash
+        // Debug.Log(name + " getting ready to dash");
         timer = stats.dashWindup;
         Vector3 toSavedPosition = ToTarget();
         dashDirection = toSavedPosition.normalized;
@@ -54,7 +53,6 @@ public class Dasher : Enemy
         visual.SetWindup(true);
         line = Telegraph.Line(linePrefab, transform.position, dashDirection,
             toSavedPosition.magnitude, StandardBody.Radius * 2f, stats.dashWindup);
-        // Time needed to reach the saved position at dash speed.
         dashTime = toSavedPosition.magnitude / stats.dashSpeed;
     }
 
@@ -63,6 +61,8 @@ public class Dasher : Enemy
     private void BeginDash()
     {
         phase = Phase.Dash;
+        // uncomment to see in the Console
+        // Debug.Log(name + " dash!");
         timer = dashTime;
         visual.SetWindup(false);
         visual.SetDashing(true);

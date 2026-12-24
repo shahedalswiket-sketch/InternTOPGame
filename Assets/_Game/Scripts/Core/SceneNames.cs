@@ -1,4 +1,4 @@
-/// <summary>Scene names in one place. If you rename a scene file, change it here too.</summary>
+// if you rename a scene, change it here too
 public static class SceneNames
 {
     public const string MainMenu = "MainMenu";

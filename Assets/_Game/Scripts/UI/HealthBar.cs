@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>A bar that always shows current/max with no delay. Flashes and shakes when Hit() is called.</summary>
 public class HealthBar : MonoBehaviour
 {
     public Image fill;
@@ -24,7 +23,6 @@ public class HealthBar : MonoBehaviour
 
     public void Set(float current, float max)
     {
-        // The fill stretches with its right anchor, so the rounded ends keep their shape.
         fill.rectTransform.anchorMax = new Vector2(max > 0f ? Mathf.Clamp01(current / max) : 0f, 1f);
         if (label != null) label.text = $"{Mathf.CeilToInt(current)}/{Mathf.CeilToInt(max)}";
     }

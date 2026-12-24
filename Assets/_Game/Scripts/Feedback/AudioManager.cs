@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>All sounds. Drag a different clip onto a field to change a sound.</summary>
+// drag another clip on a field to change a sound
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
@@ -43,6 +43,8 @@ public class AudioManager : MonoBehaviour
     public void PlayClick() => Play(uiClick, 0.7f);
     public void PlayWin() { StopMusic(); Play(win, 0.9f); }
     public void PlayLose() { StopMusic(); Play(lose, 0.9f); }
+
+    public void PlayClip(AudioClip clip, float volume) => Play(clip, volume, 0.1f);
 
     private void StopMusic()
     {

@@ -1,9 +1,6 @@
 using UnityEngine;
 
-/// <summary>
-/// One place that turns game events into sound, shake, hit-stop, particles and numbers.
-/// Every part is optional, so a scene without it still plays.
-/// </summary>
+// sound + shake + particles + numbers in one place
 public static class Feedback
 {
     public static void Shoot(GameObject flash, Vector3 position, Vector3 direction)

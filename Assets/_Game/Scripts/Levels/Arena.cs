@@ -1,6 +1,5 @@
 using UnityEngine;
 
-/// <summary>One of the 3 arena templates: floor, border walls, door, start and spawn points.</summary>
 public class Arena : MonoBehaviour
 {
     [Tooltip("Floor inside the walls, in units.")]
@@ -16,7 +15,6 @@ public class Arena : MonoBehaviour
     public bool IsLocked { get; private set; } = true;
     public PathField Paths { get; private set; }
 
-    /// <summary>Call after the obstacle layout is in place.</summary>
     public void BuildPaths() => Paths = new PathField(size);
 
     public void SetLocked(bool locked)

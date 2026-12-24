@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Attack 3: a big circle around the boss. Get out before it fills up.</summary>
+// circle around the boss
 public class SlamAttack : BossAttack
 {
     public float radius = 5f;

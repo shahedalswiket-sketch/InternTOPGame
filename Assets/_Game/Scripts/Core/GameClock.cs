@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Single owner of Time.timeScale, so pause and hit-stop never fight each other.</summary>
+// pause and hit stop both go through here
 public static class GameClock
 {
     private static bool paused;

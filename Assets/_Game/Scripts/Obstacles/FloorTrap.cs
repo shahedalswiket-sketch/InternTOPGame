@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Spikes that rise and fall on a timer. The plate turns red shortly before they rise.</summary>
+// spikes on a timer
 [RequireComponent(typeof(BoxCollider))]
 public class FloorTrap : Trap
 {

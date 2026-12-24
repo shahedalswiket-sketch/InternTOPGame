@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Everything visual about a character: animations and colour flashes.
-/// To change how a character looks, replace the object under "Model" and assign its Animator here.
-/// </summary>
 public class CharacterVisual : MonoBehaviour
 {
     public Animator animator;
@@ -38,7 +34,6 @@ public class CharacterVisual : MonoBehaviour
         if (flashTimer <= 0f) SetTint(Color.white);
     }
 
-    /// <summary>World-space movement, length 0 to 1. Picks run forward, back, left or right.</summary>
     public virtual void SetMovement(Vector3 worldMovement)
     {
         Vector3 local = transform.InverseTransformDirection(Vector3.ClampMagnitude(worldMovement, 1f));

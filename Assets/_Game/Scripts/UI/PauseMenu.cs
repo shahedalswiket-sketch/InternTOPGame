@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-/// <summary>Start (gamepad) or Escape opens and closes it.</summary>
 public class PauseMenu : MonoBehaviour
 {
     public GameManager gameManager;
@@ -26,7 +25,7 @@ public class PauseMenu : MonoBehaviour
             (Gamepad.current != null && Gamepad.current.startButton.wasPressedThisFrame);
         if (!pressed) return;
 
-        // Another screen (upgrades) already paused the game, or the run is over.
+        // upgrade screen is open or the run is over
         if (!panel.activeSelf && GameClock.IsPaused) return;
         if (gameManager.State == GameState.Won || gameManager.State == GameState.Lost) return;
         SetOpen(!panel.activeSelf);

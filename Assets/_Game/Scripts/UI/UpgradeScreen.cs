@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>Shows the 3 upgrade cards and pauses the game until one is picked.</summary>
 public class UpgradeScreen : MonoBehaviour
 {
     public UpgradeSystem upgradeSystem;

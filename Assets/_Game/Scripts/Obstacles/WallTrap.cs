@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Sits on a wall. When the player walks in front of it, it warns, then shoots a dart.</summary>
+// shoots when the player is in front of it
 public class WallTrap : Trap
 {
     public float range = 8f;
@@ -46,6 +46,8 @@ public class WallTrap : Trap
     private void Shoot()
     {
         rest = cooldown;
+        // uncomment to see in the Console
+        // Debug.Log(name + " shot a dart");
         SetLight(false);
         ProjectilePool.Instance.Fire(dartPrefab, muzzle.position, transform.forward, dartSpeed, damage);
         Feedback.Trap(triggerEffect, muzzle.position);

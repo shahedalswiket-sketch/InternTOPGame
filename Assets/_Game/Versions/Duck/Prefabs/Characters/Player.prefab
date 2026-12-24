@@ -170,7 +170,6 @@ GameObject:
   - component: {fileID: 3773287197066325959}
   - component: {fileID: 5263982049539319696}
   - component: {fileID: 1807420251564818198}
-  - component: {fileID: 2607398637190302284}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -271,12 +270,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4c70c0cd7e3ec11777239a766d40ef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterVisual
+  animator: {fileID: 0}
   model: {fileID: 7806199678451860563}
   hopHeight: 0.35
   hopsPerSecond: 3
   leanAngle: 12
   flies: 0
   rollsOnDash: 0
+  waddleAngle: 9
+  idleSquash: 0.03
+  peckAngle: 10
+  hopSounds:
+  - {fileID: 8300000, guid: bbbd6a78742b648988698c1b0a2ae29c, type: 3}
+  - {fileID: 8300000, guid: f3f5eb2eedf1d408db78bfe87e945e24, type: 3}
+  - {fileID: 8300000, guid: 5235a58433f624981ac8b307bfe14d20, type: 3}
+  - {fileID: 8300000, guid: 97b532ca80a974037aa84878cf849613, type: 3}
+  - {fileID: 8300000, guid: b8ccf1138470c4000b0957c868b17c95, type: 3}
+  - {fileID: 8300000, guid: 391c8ae1059d246fba8dbc65b584e29c, type: 3}
+  attackSounds: []
+  deathSounds:
+  - {fileID: 8300000, guid: 6d17626b95ec54c36b0baf911f4b8ff2, type: 3}
+  windupSound: {fileID: 0}
+  dashSound: {fileID: 0}
+  volume: 0.16
 --- !u!114 &6682131977866163628
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -335,19 +351,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   fireOnStickAim: 1
   stickDeadZone: 0.25
---- !u!114 &2607398637190302284
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3774573106904333951}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cad60c27ee18dff4985fae8432ed2a32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Footsteps
-  stepDistance: 2
 --- !u!1 &5029438611768805093
 GameObject:
   m_ObjectHideFlags: 0

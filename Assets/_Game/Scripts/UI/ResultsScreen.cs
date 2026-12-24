@@ -2,7 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Win or lose screen: levels cleared and time survived.</summary>
 public class ResultsScreen : MonoBehaviour
 {
     public GameManager gameManager;
