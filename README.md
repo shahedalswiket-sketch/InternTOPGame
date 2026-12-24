@@ -57,3 +57,18 @@
 ## النسخة القديمة
 
 محفوظة في `OldVersion/`، وما لها علاقة باللعبة الحالية.
+
+## النسخ الثلاث: مجلد `Assets/Run The Game`
+
+افتح السين واضغط Play:
+
+| السين | النسخة | ملفاتها |
+|---|---|---|
+| `1_Prototype` | الشكل القبيح: كولايدرات وألوان بس | `Assets/_Game/Versions/Prototype` |
+| `2_Original` | اللعبة الأصلية | `Assets/_Game` |
+| `3_Duck` | نسخة البط والبحر | `Assets/_Game/Versions/Duck` |
+
+- كل نسخة لها برفاباتها وألوانها ولفلاتها، فتعديل شكل نسخة ما يغير الثانية.
+- السكربتات وأرقام الشخصيات (`Data/Characters`) والترقيات مشتركة، فتعديلها يغير الثلاث.
+- `2_Original` نسخة من `_Game/Scenes/MainMenu`. زر Main Menu داخل اللعب يرجع لـ `MainMenu`.
+- سكربت `_Game/Editor/BuildScenes` يضيف السينات لقائمة Build Settings لحاله.

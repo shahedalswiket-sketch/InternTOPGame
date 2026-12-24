@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9617560ef07e1f4ab317dff1f9d1cb0, type: 3}
+  m_Name: Level_03
+  m_EditorClassIdentifier: Assembly-CSharp::LevelData
+  arenaSize: 0
+  obstacleLayout: {fileID: 4543536371610901795, guid: dee5639b4c8a4c58d3487bb84319f7d2, type: 3}
+  statMultiplier: 1
+  waves:
+  - enemies:
+    - enemyPrefab: {fileID: 5340407032941602807, guid: 808788be01e1725d58fb3cda87db3ffd, type: 3}
+      count: 2
+    - enemyPrefab: {fileID: 2095123951593653896, guid: d93851f3812b77f7dfedd3da72bdac91, type: 3}
+      count: 1
+  - enemies:
+    - enemyPrefab: {fileID: 5340407032941602807, guid: 808788be01e1725d58fb3cda87db3ffd, type: 3}
+      count: 3
+    - enemyPrefab: {fileID: 2095123951593653896, guid: d93851f3812b77f7dfedd3da72bdac91, type: 3}
+      count: 1

@@ -17,19 +17,21 @@ public class CharacterVisual : MonoBehaviour
     private static readonly int Dead = Animator.StringToHash("Dead");
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
 
+    protected virtual Transform VisualRoot => animator.transform;
+
     private Renderer[] renderers;
     private MaterialPropertyBlock block;
     private float flashTimer;
     private bool isPlayingDeath;
 
-    private void Awake()
+    protected virtual void Awake()
     {
-        renderers = animator.GetComponentsInChildren<Renderer>();
+        renderers = VisualRoot.GetComponentsInChildren<Renderer>();
         block = new MaterialPropertyBlock();
-        animator.applyRootMotion = false;
+        if (animator != null) animator.applyRootMotion = false;
     }
 
-    private void Update()
+    protected virtual void Update()
     {
         if (flashTimer <= 0f) return;
         flashTimer -= Time.deltaTime;
@@ -37,17 +39,17 @@ public class CharacterVisual : MonoBehaviour
     }
 
     /// <summary>World-space movement, length 0 to 1. Picks run forward, back, left or right.</summary>
-    public void SetMovement(Vector3 worldMovement)
+    public virtual void SetMovement(Vector3 worldMovement)
     {
         Vector3 local = transform.InverseTransformDirection(Vector3.ClampMagnitude(worldMovement, 1f));
         animator.SetFloat(MoveX, local.x, 0.08f, Time.deltaTime);
         animator.SetFloat(MoveY, local.z, 0.08f, Time.deltaTime);
     }
 
-    public void PlayAttack() => animator.SetTrigger(AttackTrigger);
-    public void PlayHit() => animator.SetTrigger(HitTrigger);
-    public void SetWindup(bool value) => animator.SetBool(Windup, value);
-    public void SetDashing(bool value) => animator.SetBool(Dash, value);
+    public virtual void PlayAttack() => animator.SetTrigger(AttackTrigger);
+    public virtual void PlayHit() => animator.SetTrigger(HitTrigger);
+    public virtual void SetWindup(bool value) => animator.SetBool(Windup, value);
+    public virtual void SetDashing(bool value) => animator.SetBool(Dash, value);
 
     public void FlashHit()
     {
@@ -56,12 +58,17 @@ public class CharacterVisual : MonoBehaviour
         PlayHit();
     }
 
-    public void PlayDeath()
+    protected void StopFlash()
+    {
+        flashTimer = 0f;
+        SetTint(Color.white);
+    }
+
+    public virtual void PlayDeath()
     {
         if (isPlayingDeath) return;
         isPlayingDeath = true;
-        flashTimer = 0f;
-        SetTint(Color.white);
+        StopFlash();
         animator.SetBool(Dead, true);
     }
 

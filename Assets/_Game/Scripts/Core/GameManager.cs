@@ -15,6 +15,8 @@ public class GameManager : MonoBehaviour
 
     [Header("Content")]
     public LevelSet levelSet;
+    [Tooltip("The scene that the Main Menu buttons go back to.")]
+    public string menuScene = SceneNames.MainMenu;
     [Tooltip("Off in the Phase 1 scene: upgrades arrive in Week 2 of the GDD.")]
     public bool offerUpgrades = true;
 
@@ -161,6 +163,6 @@ public class GameManager : MonoBehaviour
     public void GoToMainMenu()
     {
         GameClock.Reset();
-        SceneManager.LoadScene(SceneNames.MainMenu);
+        SceneManager.LoadScene(menuScene);
     }
 }

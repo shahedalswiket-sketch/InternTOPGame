@@ -9,11 +9,15 @@ public class MainMenu : MonoBehaviour
     public Button phase1Button;
     public Button quitButton;
 
+    [Header("Scenes to open (names, must be in Build Settings)")]
+    public string levelsScene = SceneNames.Levels;
+    public string phase1Scene = SceneNames.Phase1;
+
     private void Start()
     {
         GameClock.Reset();
-        playButton.onClick.AddListener(() => SceneManager.LoadScene(SceneNames.Levels));
-        phase1Button.onClick.AddListener(() => SceneManager.LoadScene(SceneNames.Phase1));
+        playButton.onClick.AddListener(() => SceneManager.LoadScene(levelsScene));
+        phase1Button.onClick.AddListener(() => SceneManager.LoadScene(phase1Scene));
         quitButton.onClick.AddListener(Quit);
         UIFocus.Select(playButton);
     }

@@ -14,6 +14,24 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Game/Scenes/Phase1_CoreLoop.unity
     guid: a3b668ecff56f594eb0a9ad52752cdd5
+  - enabled: 1
+    path: Assets/Run The Game/1_Prototype.unity
+    guid: c83bf80c07ecc204493954f24b4473e5
+  - enabled: 1
+    path: Assets/Run The Game/2_Original.unity
+    guid: 0733c85677da95cefb72f0e5a60e5938
+  - enabled: 1
+    path: Assets/Run The Game/3_Duck.unity
+    guid: 19d698f807e5ad97d93ad7da33365c01
+  - enabled: 1
+    path: Assets/_Game/Versions/Duck/Scenes/Duck_Levels.unity
+    guid: 58301fa4e09a5d711e9a125cf9396eff
+  - enabled: 1
+    path: Assets/_Game/Versions/Duck/Scenes/Duck_Phase1.unity
+    guid: 3f34dcea6124cbbea88d9af3ab2cf990
+  - enabled: 1
+    path: Assets/_Game/Versions/Prototype/Scenes/Prototype_Levels.unity
+    guid: 366da004aff2dfa1cffc9f284875e2a2
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
