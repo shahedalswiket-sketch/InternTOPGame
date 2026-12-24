@@ -1,0 +1,166 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public enum GameState { Fighting, ChoosingUpgrade, ExitOpen, Won, Lost }
+
+/// <summary>
+/// Runs the core loop: enter arena, clear waves, door opens, pick an upgrade,
+/// walk through the exit, next level ... level 20 boss, win or lose, restart.
+/// </summary>
+public class GameManager : MonoBehaviour
+{
+    public static GameManager Instance { get; private set; }
+
+    [Header("Content")]
+    public LevelSet levelSet;
+    [Tooltip("Off in the Phase 1 scene: upgrades arrive in Week 2 of the GDD.")]
+    public bool offerUpgrades = true;
+
+    [Header("Scene references")]
+    public LevelManager levelManager;
+    public WaveSpawner waveSpawner;
+    public UpgradeSystem upgradeSystem;
+    public Player player;
+
+    [Header("Timing")]
+    public float delayBeforeWaves = 1f;
+    public float delayBeforeUpgrade = 0.7f;
+    public float delayBeforeResults = 1.5f;
+
+    public int CurrentLevel { get; private set; }
+    public int FinalLevel => LevelSet.LevelCount;
+    public GameState State { get; private set; }
+    public float RunTime { get; private set; }
+    public PlayerHealth PlayerHealth { get; private set; }
+
+    public event Action<int> OnLevelChanged;
+    public event Action<int, float> OnGameOver;
+    public event Action<float> OnGameWon;
+
+    private void Awake()
+    {
+        Instance = this;
+        GameClock.Reset();
+        PlayerHealth = player.GetComponent<PlayerHealth>();
+    }
+
+    private void OnEnable()
+    {
+        waveSpawner.OnAllWavesCleared += HandleArenaCleared;
+        levelManager.OnExitReached += NextLevel;
+        PlayerHealth.OnDied += HandlePlayerDied;
+        if (upgradeSystem != null) upgradeSystem.OnUpgradeApplied += HandleUpgradeApplied;
+    }
+
+    private void OnDisable()
+    {
+        waveSpawner.OnAllWavesCleared -= HandleArenaCleared;
+        levelManager.OnExitReached -= NextLevel;
+        PlayerHealth.OnDied -= HandlePlayerDied;
+        if (upgradeSystem != null) upgradeSystem.OnUpgradeApplied -= HandleUpgradeApplied;
+    }
+
+    private void Start() => StartLevel(1);
+
+    private void Update()
+    {
+        if (State != GameState.Won && State != GameState.Lost)
+            RunTime += Time.deltaTime;
+    }
+
+    public void StartLevel(int level)
+    {
+        StopAllCoroutines();
+        CurrentLevel = Mathf.Clamp(level, 1, FinalLevel);
+        State = GameState.Fighting;
+
+        LevelData data = levelSet.GetLevel(CurrentLevel);
+        ProjectilePool.Instance.ReturnAll();
+        levelManager.LoadLevel(data);
+        player.Teleport(levelManager.Arena.playerStart.position);
+        if (CameraFollow.Instance != null) CameraFollow.Instance.EnterArena(levelManager.Arena.size);
+
+        OnLevelChanged?.Invoke(CurrentLevel);
+        StartCoroutine(BeginWaves(data));
+    }
+
+    private IEnumerator BeginWaves(LevelData data)
+    {
+        yield return new WaitForSeconds(delayBeforeWaves);
+        waveSpawner.StartWaves(data, levelManager.Arena);
+    }
+
+    private void HandleArenaCleared()
+    {
+        if (State != GameState.Fighting || PlayerHealth.IsDead) return;
+
+        ProjectilePool.Instance.ReturnAll();
+
+        if (CurrentLevel >= FinalLevel)
+        {
+            StartCoroutine(WinRoutine());
+            return;
+        }
+
+        levelManager.UnlockDoor();
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayLevelClear();
+
+        if (offerUpgrades && upgradeSystem != null)
+            StartCoroutine(OfferUpgrade());
+        else
+            State = GameState.ExitOpen;
+    }
+
+    private IEnumerator OfferUpgrade()
+    {
+        State = GameState.ChoosingUpgrade;
+        yield return new WaitForSeconds(delayBeforeUpgrade);
+        upgradeSystem.OfferChoices();
+    }
+
+    private void HandleUpgradeApplied() => State = GameState.ExitOpen;
+
+    private void NextLevel()
+    {
+        if (State == GameState.ExitOpen)
+            StartLevel(CurrentLevel + 1);
+    }
+
+    private void HandlePlayerDied()
+    {
+        if (State == GameState.Won || State == GameState.Lost) return;
+        State = GameState.Lost;
+        waveSpawner.StopWaves();
+        StartCoroutine(LoseRoutine());
+    }
+
+    private IEnumerator LoseRoutine()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayLose();
+        yield return new WaitForSeconds(delayBeforeResults);
+        OnGameOver?.Invoke(CurrentLevel - 1, RunTime);
+    }
+
+    private IEnumerator WinRoutine()
+    {
+        State = GameState.Won;
+        PlayerHealth.SetInvulnerable(true);
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayWin();
+        yield return new WaitForSeconds(delayBeforeResults);
+        OnGameWon?.Invoke(RunTime);
+    }
+
+    public void Restart()
+    {
+        GameClock.Reset();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void GoToMainMenu()
+    {
+        GameClock.Reset();
+        SceneManager.LoadScene(SceneNames.MainMenu);
+    }
+}
