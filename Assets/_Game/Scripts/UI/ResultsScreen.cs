@@ -31,12 +31,12 @@ public class ResultsScreen : MonoBehaviour
     }
 
     private void ShowLose(int levelsCleared, float time) => Show("GAME OVER", levelsCleared, time);
-    private void ShowWin(float time) => Show("YOU WIN!", gameManager.FinalLevel, time);
+    private void ShowWin(float time) => Show("YOU WIN!", gameManager.FinalLevel - GameManager.FirstLevel + 1, time);
 
     private void Show(string heading, int levelsCleared, float time)
     {
         title.text = heading;
-        details.text = $"Levels cleared: {levelsCleared}/{gameManager.FinalLevel}\n" +
+        details.text = $"Levels cleared: {levelsCleared}/{gameManager.FinalLevel - GameManager.FirstLevel + 1}\n" +
                        $"Time survived: {(int)time / 60:00}:{(int)time % 60:00}";
         panel.SetActive(true);
         GameClock.SetPaused(true);

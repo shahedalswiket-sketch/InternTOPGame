@@ -64,10 +64,12 @@
 
 | السين | النسخة | ملفاتها |
 |---|---|---|
-| `1_Prototype` | كولايدر فاضي بخطوط، بدون أي مجسم | `Assets/_Game/Versions/Prototype` |
+| `0_LevelSelect` | تختار النسخة وأي لفل من 1 إلى 20 وتدخله على طول | السكربت `UI/LevelSelect` |
+| `1_Prototype` | الشكل القبيح: كبسولات ومكعبات وألوان بس | `Assets/_Game/Versions/Prototype` |
 | `2_Original` | اللعبة الأصلية | `Assets/_Game` |
 | `3_Duck` | نسخة البط والبحر | `Assets/_Game/Versions/Duck` |
 
+- من `0_LevelSelect` تبدأ اللفل بدون ترقيات، وزر Main Menu يرجعك له. المنيوهات الثانية تبدأ دايم من لفل 1.
 - كل نسخة لها برفاباتها وألوانها ولفلاتها، فتعديل شكل نسخة ما يغير الثانية.
 - السكربتات وأرقام الشخصيات (`Data/Characters`) والترقيات مشتركة، فتعديلها يغير الثلاث.
 - `2_Original` نسخة من `_Game/Scenes/MainMenu`. زر Main Menu داخل اللعب يرجع لـ `MainMenu`.

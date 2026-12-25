@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// for models with no skeleton (ducks and the prototype)
+// for models with no skeleton
 public class HopVisual : CharacterVisual
 {
     [Tooltip("The \"Model\" child. Only this object is animated, never the collider.")]

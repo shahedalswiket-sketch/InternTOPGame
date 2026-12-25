@@ -10,6 +10,10 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    // set by the LevelSelect scene, the normal menus start at 1
+    public static int FirstLevel = 1;
+    public static string ReturnScene = "";
+
     [Header("Content")]
     public LevelSet levelSet;
     [Tooltip("The scene that the Main Menu buttons go back to.")]
@@ -61,7 +65,7 @@ public class GameManager : MonoBehaviour
         if (upgradeSystem != null) upgradeSystem.OnUpgradeApplied -= HandleUpgradeApplied;
     }
 
-    private void Start() => StartLevel(1);
+    private void Start() => StartLevel(FirstLevel);
 
     private void Update()
     {
@@ -145,7 +149,7 @@ public class GameManager : MonoBehaviour
     {
         if (AudioManager.Instance != null) AudioManager.Instance.PlayLose();
         yield return new WaitForSeconds(delayBeforeResults);
-        OnGameOver?.Invoke(CurrentLevel - 1, RunTime);
+        OnGameOver?.Invoke(CurrentLevel - FirstLevel, RunTime);
     }
 
     private IEnumerator WinRoutine()
@@ -168,6 +172,13 @@ public class GameManager : MonoBehaviour
     public void GoToMainMenu()
     {
         GameClock.Reset();
-        SceneManager.LoadScene(menuScene);
+        SceneManager.LoadScene(ReturnScene != "" ? ReturnScene : menuScene);
+    }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ClearSelection()
+    {
+        FirstLevel = 1;
+        ReturnScene = "";
     }
 }

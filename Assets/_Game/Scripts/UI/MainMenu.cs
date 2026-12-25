@@ -15,6 +15,7 @@ public class MainMenu : MonoBehaviour
     private void Start()
     {
         GameClock.Reset();
+        GameManager.ClearSelection();
         playButton.onClick.AddListener(() => SceneManager.LoadScene(levelsScene));
         phase1Button.onClick.AddListener(() => SceneManager.LoadScene(phase1Scene));
         quitButton.onClick.AddListener(Quit);
